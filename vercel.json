@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "www/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.py"
+    },
+    {
+      "src": "/ws",
+      "dest": "/api/index.py"
+    },
+    {
+      "src": "/controller.js",
+      "dest": "/www/controller.js"
+    },
+    {
+      "src": "/main.js",
+      "dest": "/www/main.js"
+    },
+    {
+      "src": "/style.css",
+      "dest": "/www/style.css"
+    },
+    {
+      "src": "/assets/(.*)",
+      "dest": "/www/assets/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/www/$1"
+    }
+  ]
+}

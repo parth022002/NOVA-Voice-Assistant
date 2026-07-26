@@ -1,0 +1,144 @@
+{
+  "nodes": [
+    {
+      "id": "user",
+      "label": "Parth (User)",
+      "category": "user",
+      "val": 10
+    },
+    {
+      "id": "nova",
+      "label": "Nova AI OS",
+      "category": "system",
+      "val": 9
+    },
+    {
+      "id": "project_nova",
+      "label": "Nova Voice Assistant",
+      "category": "project",
+      "val": 8
+    },
+    {
+      "id": "skill_python",
+      "label": "Python & FastAPI",
+      "category": "skill",
+      "val": 6
+    },
+    {
+      "id": "skill_react",
+      "label": "React & Next.js",
+      "category": "skill",
+      "val": 6
+    },
+    {
+      "id": "goal_career",
+      "label": "Build AI Platform",
+      "category": "goal",
+      "val": 7
+    },
+    {
+      "id": "pref_jarvis",
+      "label": "Persona: Jarvis",
+      "category": "preference",
+      "val": 5
+    },
+    {
+      "id": "habit_gym",
+      "label": "Daily Fitness",
+      "category": "habit",
+      "val": 5
+    },
+    {
+      "id": "recent_doc",
+      "label": "Social Media App",
+      "category": "context",
+      "val": 4
+    }
+  ],
+  "edges": [
+    {
+      "source": "user",
+      "target": "nova",
+      "label": "controls"
+    },
+    {
+      "source": "user",
+      "target": "project_nova",
+      "label": "building"
+    },
+    {
+      "source": "user",
+      "target": "skill_python",
+      "label": "proficient"
+    },
+    {
+      "source": "user",
+      "target": "skill_react",
+      "label": "proficient"
+    },
+    {
+      "source": "user",
+      "target": "goal_career",
+      "label": "pursuing"
+    },
+    {
+      "source": "user",
+      "target": "pref_jarvis",
+      "label": "prefers"
+    },
+    {
+      "source": "user",
+      "target": "habit_gym",
+      "label": "maintains"
+    },
+    {
+      "source": "project_nova",
+      "label": "built_with"
+    },
+    {
+      "source": "project_nova",
+      "label": "ui_built_with"
+    },
+    {
+      "source": "user",
+      "target": "recent_doc",
+      "label": "last_edited"
+    }
+  ],
+  "user_profile": {
+    "name": "Parth",
+    "preferences": {
+      "coding_style": "Clean TypeScript / Modern Python",
+      "voice_persona": "Jarvis",
+      "theme": "Cyberpunk Neon",
+      "favorite_languages": [
+        "TypeScript",
+        "Python",
+        "Rust"
+      ]
+    },
+    "habits": [
+      {
+        "name": "Morning briefing",
+        "time": "08:00 AM",
+        "status": "active"
+      },
+      {
+        "name": "Coding session",
+        "time": "02:00 PM",
+        "status": "active"
+      },
+      {
+        "name": "Gym session",
+        "time": "06:00 PM",
+        "status": "active"
+      }
+    ],
+    "digital_twin": {
+      "writing_tone": "Concise, technical, futuristic",
+      "schedule_density": "High",
+      "decision_making": "Analytical & Goal-Driven"
+    }
+  },
+  "updated_at": 1785001669.794472
+}

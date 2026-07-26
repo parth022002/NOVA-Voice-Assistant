@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NOVA AI — Next-Gen Voice Operating System v3.5</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS System -->
+    <link rel="stylesheet" href="style.css?v=3.5" />
+</head>
+<body class="nova-theme-cyberpunk">
+
+    <!-- Ambient Grid & Particle Glow Background -->
+    <div class="quantum-bg-grid"></div>
+    <div class="ambient-glow-orb purple-glow"></div>
+    <div class="ambient-glow-orb cyan-glow"></div>
+
+    <!-- ==========================================================================
+         PAGE 1: STANDALONE ONBOARDING & PERMISSIONS LANDING PAGE
+         ========================================================================== -->
+    <div id="page-landing" class="page-view active">
+        <div class="setup-container">
+            <!-- Sci-Fi Brand Logo Header -->
+            <div class="setup-brand mb-3">
+                <div class="nova-logo-crest large">
+                    <div class="crest-ring"></div>
+                    <div class="crest-core">
+                        <i class="bi bi-lightning-charge-fill text-cyan"></i>
+                    </div>
+                </div>
+                <h1>NOVA AI <span class="badge-v2">OS v3.5</span></h1>
+                <p class="subtitle">VOICE ASSISTANT PERMISSIONS & SYSTEM SETUP</p>
+            </div>
+
+
+            <!-- Stepper Progress Bar -->
+            <div class="wizard-stepper mb-4">
+                <div class="step-pill active" id="stepPill1">1. IDENTITY</div>
+                <div class="step-connector"></div>
+                <div class="step-pill" id="stepPill2">2. VOICE STYLE</div>
+                <div class="step-connector"></div>
+                <div class="step-pill" id="stepPill3">3. PERMISSIONS</div>
+                <div class="step-connector"></div>
+                <div class="step-pill" id="stepPill4">4. LAUNCH</div>
+            </div>
+
+            <!-- Glassmorphism HUD Wizard Card -->
+            <div class="setup-card hud-card-corner">
+                <!-- STEP 1: IDENTITY -->
+                <div id="setupStep1" class="wizard-step-pane active">
+                    <div class="setup-card-header">
+                        <h2><i class="bi bi-person-gear text-cyan"></i> STEP 1: IDENTITY & WAKE WORD</h2>
+                        <p>Tell NOVA AI who you are and what custom wake word to listen for.</p>
+                    </div>
+                    <div class="setup-card-body">
+                        <div class="form-group mb-3">
+                            <label><i class="bi bi-person-fill text-cyan"></i> YOUR NAME</label>
+                            <div class="hud-input-wrapper">
+                                <i class="bi bi-person-fill input-icon-prefix text-cyan"></i>
+                                <input type="text" id="inputUserName" class="hud-input-field" placeholder="Enter your name (e.g. Parth)" value="Parth" />
+                            </div>
+                        </div>
+                        <div class="form-group mb-4">
+                            <label><i class="bi bi-robot text-purple"></i> AI ASSISTANT NAME (CUSTOM WAKE WORD)</label>
+                            <div class="hud-input-wrapper">
+                                <i class="bi bi-robot input-icon-prefix text-purple"></i>
+                                <input type="text" id="inputAssistantName" class="hud-input-field" placeholder="Name your AI Assistant (e.g. Nova, Jarvis, Friday)" value="Nova" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setup-card-footer">
+                        <button id="toStep2Btn" class="hud-btn primary w-100" style="padding: 16px; font-size: 1rem; font-weight: 800; letter-spacing: 1px;">
+                            NEXT: CHOOSE VOICE PERSONA <i class="bi bi-arrow-right-circle-fill" style="margin-left: 6px;"></i>
+                        </button>
+                    </div>
+                </div>
+
+
+                <!-- STEP 2: VOICE PERSONA -->
+                <div id="setupStep2" class="wizard-step-pane" style="display: none;">
+                    <div class="setup-card-header">
+                        <h2><i class="bi bi-soundwave text-gold"></i> STEP 2: SELECT VOICE PERSONA</h2>
+                        <p>Choose the audio voice style and persona tone for your assistant.</p>
+                    </div>
+                    <div class="setup-card-body">
+                        <div class="persona-option-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+                            <div class="persona-card-option selected" data-persona="Jarvis">
+                                <i class="bi bi-award-fill text-cyan"></i>
+                                <h4>JARVIS</h4>
+                                <p>Professional AI Voice</p>
+                                <div class="soundwave-preview-bar">
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </div>
+                            <div class="persona-card-option" data-persona="Cyberpunk">
+                                <i class="bi bi-lightning-charge-fill text-magenta"></i>
+                                <h4>CYBERPUNK</h4>
+                                <p>Futuristic OS Voice</p>
+                                <div class="soundwave-preview-bar">
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </div>
+                            <div class="persona-card-option" data-persona="Friendly">
+                                <i class="bi bi-emoji-smile-fill text-green"></i>
+                                <h4>FRIENDLY</h4>
+                                <p>Conversational Voice</p>
+                                <div class="soundwave-preview-bar">
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </div>
+                            <div class="persona-card-option" data-persona="Meditation">
+                                <i class="bi bi-moon-stars-fill text-purple"></i>
+                                <h4>MEDITATION</h4>
+                                <p>Calm & Minimal Voice</p>
+                                <div class="soundwave-preview-bar">
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="setup-card-footer" style="display: flex; gap: 10px;">
+                        <button id="backToStep1Btn" class="hud-btn secondary" style="flex: 1;"><i class="bi bi-arrow-left"></i> BACK</button>
+                        <button id="toStep3Btn" class="hud-btn primary" style="flex: 2; font-weight: 700;">NEXT: PERMISSIONS <i class="bi bi-arrow-right-circle-fill"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: PERMISSIONS & SYSTEM CHECK -->
+                <div id="setupStep3" class="wizard-step-pane" style="display: none;">
+                    <div class="setup-card-header">
+                        <h2><i class="bi bi-shield-lock-fill text-cyan"></i> STEP 3: PERMISSIONS & SYSTEM TEST</h2>
+                        <p>Grant microphone and system automation access so your assistant can hear and execute commands.</p>
+                    </div>
+                    <div class="setup-card-body">
+                        <!-- Mic Permission Card -->
+                        <div class="permission-check-box mb-3 radar-pulse-ring" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(0, 243, 255, 0.25); padding: 16px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between;">
+                            <div>
+                                <h4 style="font-size: 0.95rem; margin-bottom: 2px;"><i class="bi bi-mic-fill text-cyan"></i> MICROPHONE PERMISSION</h4>
+                                <p style="font-size: 0.78rem; color: #94a3b8; margin: 0;">Required for speech recognition & wake word VAD</p>
+                            </div>
+                            <button id="requestMicBtn" class="hud-btn primary" style="padding: 8px 14px; font-size: 0.8rem;">
+                                <i class="bi bi-check-shield-fill"></i> GRANT MIC
+                            </button>
+                        </div>
+                        <div id="micStatusAlert" style="font-size: 0.82rem; font-weight: 600; color: #f59e0b; margin-bottom: 15px; text-align: center;">
+                            ⚠️ Mic Permission: Click 'GRANT MIC' to allow browser microphone
+                        </div>
+
+                        <!-- System Access & OS Automation Permission Card -->
+                        <div class="permission-check-box mb-3 radar-pulse-ring green-aura" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(0, 255, 136, 0.3); padding: 16px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+                            <div>
+                                <h4 style="font-size: 0.95rem; margin-bottom: 2px;"><i class="bi bi-cpu-fill text-green"></i> SYSTEM ACCESS & AUTOMATION</h4>
+                                <p style="font-size: 0.78rem; color: #94a3b8; margin: 0;">App launching, task killing, automated typing & screenshots</p>
+                            </div>
+                            <button id="toggleSystemAccessBtn" class="hud-btn primary success" style="padding: 8px 14px; font-size: 0.8rem; background: rgba(0, 255, 136, 0.15); border: 1px solid #00ff88; color: #00ff88;">
+                                <i class="bi bi-check-circle-fill"></i> ENABLED & GRANTED
+                            </button>
+                        </div>
+
+                        <!-- Audio TTS Test Card -->
+                        <div class="permission-check-box mb-3" style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(157, 0, 255, 0.25); padding: 16px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between;">
+                            <div>
+                                <h4 style="font-size: 0.95rem; margin-bottom: 2px;"><i class="bi bi-volume-up-fill text-purple"></i> AUDIO TTS TEST</h4>
+                                <p style="font-size: 0.78rem; color: #94a3b8; margin: 0;">Verify speaker voice synthesis output</p>
+                            </div>
+                            <button id="testAudioBtn" class="hud-btn secondary" style="padding: 8px 14px; font-size: 0.8rem;">
+                                <i class="bi bi-play-circle-fill"></i> TEST VOICE
+                            </button>
+                        </div>
+                    </div>
+                    <div class="setup-card-footer" style="display: flex; gap: 10px;">
+                        <button id="backToStep2Btn" class="hud-btn secondary" style="flex: 1;"><i class="bi bi-arrow-left"></i> BACK</button>
+                        <button id="toStep4Btn" class="hud-btn primary" style="flex: 2; font-weight: 700;">NEXT: LAUNCH <i class="bi bi-arrow-right-circle-fill"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: LAUNCH CONFIRMATION -->
+                <div id="setupStep4" class="wizard-step-pane" style="display: none;">
+                    <div class="setup-card-header">
+                        <h2><i class="bi bi-rocket-takeoff-fill text-cyan"></i> STEP 4: READY TO LAUNCH</h2>
+                        <p>Your personalized AI Voice Assistant configuration is ready!</p>
+                    </div>
+                    <div class="setup-card-body mb-4">
+                        <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(0, 255, 136, 0.3); padding: 18px; border-radius: 12px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: #94a3b8;">User Name:</span>
+                                <strong id="sumUserName" style="color: #00f3ff;">Parth</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: #94a3b8;">Assistant Name / Wake Word:</span>
+                                <strong id="sumAssistantName" style="color: #a855f7;">Nova</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: #94a3b8;">Voice Persona:</span>
+                                <strong id="sumVoicePersona" style="color: #eab308;">Jarvis</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: #94a3b8;">Microphone Access:</span>
+                                <strong id="sumMicStatus" style="color: #00ff88;">GRANTED ✅</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: #94a3b8;">System Access & Automation:</span>
+                                <strong id="sumSystemAccessStatus" style="color: #00ff88;">ENABLED & AUTOMATED ✅</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setup-card-footer" style="display: flex; gap: 10px;">
+                        <button id="backToStep3Btn" class="hud-btn secondary" style="flex: 1;"><i class="bi bi-arrow-left"></i> BACK</button>
+                        <button id="launchAssistantBtn" class="hud-btn primary" style="flex: 2; padding: 14px; font-size: 1.05rem; font-weight: 800; letter-spacing: 1px;">
+                            ACTIVATE ASSISTANT ⚡
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         PAGE 2: DEDICATED IRON MAN QUANTUM CORE VOICE ASSISTANT PAGE
+         ========================================================================== -->
+    <div id="page-assistant" class="page-view">
+        <div class="app-container">
+            <!-- Sci-Fi Header -->
+            <header class="hud-header">
+                <div class="header-brand">
+                    <div class="nova-logo-crest">
+                        <div class="crest-ring"></div>
+                        <div class="crest-core">
+                            <i class="bi bi-lightning-charge-fill text-cyan"></i>
+                        </div>
+                    </div>
+                    <div class="brand-text">
+
+                        <h1 id="assistantTitleHeader">NOVA AI <span class="badge-v2">OS v3.5</span></h1>
+                        <p class="subtitle">HARDWARE & WEB VOICE OS</p>
+                    </div>
+                </div>
+
+                <!-- Status Pills -->
+                <div class="header-status-group">
+                    <div class="status-pill active" title="WebSocket Sync">
+                        <span class="pulse-dot green"></span>
+                        <span>NEURAL SYNC</span>
+                    </div>
+                    <div class="status-pill active" title="Web Audio VAD">
+                        <span class="pulse-dot cyan"></span>
+                        <span id="vadStatus">WAKE WORD: ONLINE</span>
+                    </div>
+                </div>
+
+                <!-- Profile Badge & Settings Return Button -->
+                <div class="persona-selector">
+                    <span id="profileDisplayTag" class="status-pill active" style="padding: 8px 14px; font-weight: 600; font-size: 0.9rem;">
+                        <i class="bi bi-person-badge-fill text-cyan"></i> <span id="profileNameText">PARTH & NOVA</span>
+                    </span>
+                    <button id="openLandingBtn" class="hud-btn-mini primary" style="margin-left: 8px; padding: 6px 12px; font-weight: 600;">
+                        <i class="bi bi-gear-fill"></i> EDIT SETUP / PERMISSIONS
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Dashboard Layout -->
+            <main class="hud-content">
+                <section id="tab-orb" class="tab-pane active">
+                    <div class="orb-stage-layout">
+                        <!-- Holographic Quantum Core Reactor Canvas -->
+                        <div class="orb-visualizer-container">
+                            <canvas id="orbCanvas" width="550" height="420"></canvas>
+                            
+                            <div class="orb-overlay-info">
+                                <div class="listening-wave-bar" id="listeningWave">
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="orb-state-label" id="orbStateLabel">WAKE WORD ACTIVE... SAY WAKE WORD OR 'STOP'</div>
+                            </div>
+                        </div>
+
+                        <!-- Live Intelligence Feed & Input -->
+                        <div class="command-feed-panel hud-card-corner">
+                            <div class="panel-header">
+                                <h3><i class="bi bi-terminal"></i> LIVE INTELLIGENCE FEED</h3>
+                                <button id="clearFeedBtn" class="hud-btn-mini"><i class="bi bi-trash"></i> CLEAR</button>
+                            </div>
+                            
+                            <div class="chat-feed" id="chatFeed">
+                                <div class="feed-item sys">
+                                    <div class="item-meta"><span class="badge sys" id="sysFeedBadge">NOVA AI</span> <span class="time">NOW</span></div>
+                                    <div class="item-text" id="sysFeedWelcomeText">Voice Assistant ready. Speak or type a command!</div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Action Shortcut Pills -->
+                            <div class="quick-tags-bar" style="display: flex; gap: 8px; margin-bottom: 10px; overflow-x: auto; padding-bottom: 4px;">
+                                <button class="quick-tag-btn" data-cmd="system status"><i class="bi bi-activity"></i> ⚡ System Health</button>
+                                <button class="quick-tag-btn" data-cmd="search latest AI news"><i class="bi bi-search"></i> 🔍 Search AI News</button>
+                                <button class="quick-tag-btn" data-cmd="take a screenshot"><i class="bi bi-camera"></i> 📸 Screenshot</button>
+                                <button class="quick-tag-btn" data-cmd="open calculator"><i class="bi bi-calculator"></i> 🧮 Calculator</button>
+                                <button class="quick-tag-btn" data-cmd="open notepad"><i class="bi bi-file-text"></i> 📝 Notepad</button>
+                                <button class="quick-tag-btn" data-cmd="play music"><i class="bi bi-play-fill"></i> ⏯️ Media Play</button>
+                                <button class="quick-tag-btn" data-cmd="mute"><i class="bi bi-volume-mute-fill"></i> 🔊 Mute</button>
+                                <button class="quick-tag-btn" data-cmd="sleep"><i class="bi bi-moon"></i> 💤 Sleep Mode</button>
+                            </div>
+
+
+                            <!-- Command Input Bar -->
+                            <div class="input-hud-bar">
+                                <button id="micBtn" class="hud-mic-btn pulsing" title="Toggle Microphone">
+                                    <i class="bi bi-mic-fill"></i>
+                                </button>
+                                <input type="text" id="commandInput" class="hud-input" placeholder="Type or speak a command... (e.g. 'take a screenshot', 'open calculator', 'sleep')" />
+                                <button id="sendBtn" class="hud-action-btn"><i class="bi bi-send-fill"></i></button>
+                                <button id="stopSpeakBtn" class="hud-action-btn danger" title="Interrupt Speaking" hidden>
+                                    <i class="bi bi-stop-circle-fill"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+
+    <!-- Application Script Modules with Cache Busters -->
+    <script src="script.js?v=3.5"></script>
+    <script src="controller.js?v=3.5"></script>
+    <script src="main.js?v=3.5"></script>
+</body>
+</html>
+

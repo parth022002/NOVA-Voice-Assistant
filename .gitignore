@@ -1,0 +1,28 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments
+.env
+.env.local
+.env.production
+venv/
+env/
+ENV/
+
+# System screenshots & temporary scratch logs
+screenshots/*.png
+screenshots/
+*.log
+
+# Vercel & IDE files
+.vercel
+.vscode/
+.idea/
+*.swp
+
+# OS generated files
+.DS_Store
+Thumbs.db
